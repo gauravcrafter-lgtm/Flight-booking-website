@@ -1,0 +1,255 @@
+/* ============================================
+   SEATMAP.CSS - Final Clean Version
+   ============================================ */
+
+/* ── Container ── */
+.seat-container {
+  display: flex;
+  align-items: center;
+  background: #dfefff;
+  padding: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ── Cockpit ── */
+.cockpit-box {
+  width: 220px;
+  min-width: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cockpit-img {
+  width: 180px;
+  height: 260px;
+  object-fit: contain;
+}
+.cockpit-shape {
+  width: 180px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cockpit-shape span {
+  writing-mode: vertical-rl;
+  color: #777;
+  font-size: 12px;
+}
+
+/* ── Tail ── */
+.tail-box {
+  width: 220px;
+  min-width: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.tail-img {
+  width: 220px;
+  height: 260px;
+  object-fit: contain;
+}
+
+/* ── Seat Scroll Area ── */
+.seat-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  white-space: nowrap;
+  min-width: 600px;
+}
+.offcanvas-body {
+  overflow-x: auto !important;
+}
+
+/* ── Row Numbers Header ── */
+.seat-header {
+  display: flex;
+  margin-bottom: 10px;
+}
+.seat-letter-space {
+  width: 40px;
+  min-width: 40px;
+}
+.seat-number {
+  width: 54px;
+  min-width: 54px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+}
+
+/* ── Seat Row ── */
+.seat-line {
+  display: flex;
+  margin-bottom: 4px;
+  align-items: center;
+}
+.seat-letter {
+  width: 40px;
+  min-width: 40px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 40px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ── Aisle Gap between D and C ── */
+.seat-line .aisle-gap {
+  width: 20px;
+  min-width: 20px;
+}
+
+/* ── Seat Box ── */
+.seat-box {
+  width: 46px;
+  height: 46px;
+  margin: 3px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+  border-radius: 10px 10px 5px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Seat back shape */
+.seat-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px 8px 4px 4px;
+  border: 2px solid #bbb;
+  background: #fff;
+  z-index: 0;
+}
+
+/* Seat armrests */
+.seat-box::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 8px;
+  height: 16px;
+  border-left: 3px solid #bbb;
+  border-right: 3px solid #bbb;
+  border-radius: 4px;
+  z-index: 0;
+}
+
+/* Seat label */
+.seat-box span {
+  position: relative;
+  z-index: 2;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ── Seat States ── */
+
+/* Available */
+.seat-box.available {
+  color: #aaa;
+      min-width: 38px;
+}
+.seat-box.available::before {
+  background: #fff;
+  border-color: #bdbdbd;
+}
+.seat-box.available::after {
+  border-color: #bdbdbd;
+}
+.seat-box.available:hover {
+  transform: scale(1.08);
+}
+.seat-box.available:hover::before {
+  background: #e3f2fd;
+  border-color: #90caf9;
+}
+
+/* Occupied */
+.seat-box.occupied {
+  cursor: not-allowed;
+  pointer-events: none;
+  color: #999;
+      min-width: 38px;
+}
+.seat-box.occupied::before {
+  background: #d6d6d6;
+  border-color: #9a9a9a;
+}
+.seat-box.occupied::after {
+  border-color: #9a9a9a;
+}
+
+/* Extra Legroom */
+.seat-box.extra-legroom {
+  color: #fff;
+}
+.seat-box.extra-legroom::before {
+  background: #6366f1;
+  border-color: #4338ca;
+}
+.seat-box.extra-legroom::after {
+  border-color: #4338ca;
+}
+
+/* Selected ✅ */
+.seat-box.selected-seat {
+  transform: scale(1.08);
+  color: #fff;
+}
+.seat-box.selected-seat::before {
+  background: #22c55e;
+  border-color: #16a34a;
+}
+.seat-box.selected-seat::after {
+  border-color: #16a34a;
+}
+
+/* ── Legend ── */
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 10px 0;
+}
+.seat-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #444;
+}
+.legend-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid #bbb;
+  display: inline-block;
+}
+.legend-dot.available  { background: #fff;    border-color: #bdbdbd; }
+.legend-dot.selected   { background: #22c55e; border-color: #16a34a; }
+.legend-dot.occupied   { background: #d6d6d6; border-color: #9a9a9a; }
+.legend-dot.extraleg   { background: #6366f1; border-color: #4338ca; }
+
+/* ── Offcanvas Bottom Bar ── */
+.offcanvas-bottom {
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  position: sticky;
+  bottom: 0;
+}
+
+/* ── Nav Tabs ── */
+.nav-link.active { color: #0d6efd !important; }
+.nav-link        { color: #333; }

@@ -1,0 +1,1061 @@
+.hotel-search-section{
+ background-image: url(/src/Content/Images/bg.jpg);
+    padding-top: 40px;
+    padding-bottom: 100px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.hotel-search-box{
+  width: 75%;
+  margin: auto;
+  background: #fff;
+  border-radius: 14px;
+ overflow: visible !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+.hidden-date{
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.hotel-main-row{
+  display: flex;
+  align-items: center;
+   overflow: visible !important;
+}
+
+.hotel-col{
+  padding: 18px 14px;
+  width:100%;
+  border-right: 1px solid #dcdcdc;
+   overflow: visible !important;
+}
+
+/* Labels */
+.hotel-label{
+  font-size: 14px;
+  color: #3554d1;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* City */
+.city-col h2{
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.city-col p{
+  font-size: 13px;
+  color: #444;
+}
+
+/* Date */
+.date-row{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.big-date{
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.month-year{
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.day-name{
+  font-size: 14px;
+  color: #444;
+  margin-top: 4px;
+}
+
+/* Room Text */
+.room-text{
+  font-size: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.room-text strong{
+  font-size: 34px;
+  margin-right: 4px;
+}
+
+/* Search Button */
+.search-btn-wrap{
+  padding: 0 16px;
+}
+
+.hotel-search-btn{
+  background: linear-gradient(90deg,#ff512f,#dd2476);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 22px 34px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Top Strip */
+.hotel-top-strip{
+  background: #252b35;
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.star-title{
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media(max-width: 992px){
+
+  .hotel-main-row{
+    flex-wrap: wrap;
+  }
+
+  .hotel-col{
+    width: 50%;
+  }
+
+  .search-btn-wrap{
+    width: 100%;
+    padding: 15px;
+  }
+
+  .hotel-search-btn{
+    width: 100%;
+  }
+}
+
+@media(max-width: 768px){
+
+  .hotel-search-box{
+    width: 95%;
+  }
+
+  .hotel-col{
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+  }
+
+  .big-date{
+    font-size: 32px;
+  }
+
+  .city-col h2{
+    font-size: 24px;
+  }
+
+  .room-text strong{
+    font-size: 26px;
+  }
+}
+.secdeals{
+  padding: 40px 0;
+  background: #f5f7fb;
+}
+
+.container{
+  width: 90%;
+  margin: auto;
+}
+
+.sectitle{
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: #111827;
+}
+
+.sectitle b{
+  color: #3554d1;
+}
+
+.offers-row{
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.offer-col{
+  flex: 1;
+  min-width: 280px;
+}
+
+.offer-card{
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.offer-img{
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.offer-img:hover{
+  transform: scale(1.03);
+}
+
+@media(max-width:768px){
+
+  .offers-row{
+    flex-direction: column;
+  }
+
+}
+.react-datepicker{
+  border-radius: 10px !important;
+  border: 1px solid #dcdcdc !important;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.react-datepicker__header{
+  background: linear-gradient(#f4f4f4,#dddddd);
+}
+
+.react-datepicker__current-month{
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.react-datepicker__day-name{
+  font-weight: 700;
+}
+
+.react-datepicker__day--selected{
+  background: #d8c98f !important;
+  color: #111 !important;
+  border-radius: 0 !important;
+}
+.hotel-autocomplete{
+  position:relative;
+}
+
+.hotel-city-input{
+
+  width:100%;
+
+  border:none;
+  outline:none;
+
+  background:none;
+
+ font-size: 24px; 
+  font-weight:700;
+
+  text-transform:uppercase;
+
+  margin-top:5px;
+}
+
+.hotel-suggestion-box{
+
+   position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  min-width: 280px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  z-index: 99999 !important;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-top: 4px;
+}
+
+.hotel-suggestion-item{
+
+  padding:14px 18px;
+
+  border-bottom:1px solid #eee;
+
+  cursor:pointer;
+
+  transition:0.2s;
+}
+
+.hotel-suggestion-item:hover{
+  background:#f5f7ff;
+}
+
+.city-name{
+  font-size:15px;
+  font-weight:600;
+}
+
+.country-name{
+  font-size:12px;
+  color:#666;
+  margin-top:3px;
+}
+.hotel-autocomplete {
+          position: relative;  /* ✅ yeh zaroori hai */
+        }
+
+        .hotel-suggestion-box {
+          position: absolute;  /* ✅ bahar nikalne ke liye */
+          top: 100%;           /* ✅ input ke neeche */
+          left: 0;
+          width: 100%;
+          min-width: 280px;
+          background: #fff;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+          z-index: 9999;       /* ✅ sabse upar */
+          max-height: 260px;
+          overflow-y: auto;
+          margin-top: 4px;
+        }
+
+        .suggestion-title {
+          font-size: 11px;
+          font-weight: 700;
+          color: #9ca3af;
+          padding: 10px 14px 6px;
+          letter-spacing: 0.6px;
+        }
+
+        .hotel-suggestion-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 10px 14px;
+          cursor: pointer;
+          transition: background 0.15s;
+          border-bottom: 1px solid #f3f4f6;
+        }
+
+        .hotel-suggestion-item:last-child {
+          border-bottom: none;
+        }
+
+        .hotel-suggestion-item:hover {
+          background: #f0f4ff;
+        }
+
+        .suggestion-icon {
+          font-size: 18px;
+          flex-shrink: 0;
+        }
+
+        .city-name {
+          font-size: 14px;
+          font-weight: 600;
+          color: #111827;
+        }
+
+        .country-name {
+          font-size: 11px;
+          color: #6b7280;
+          margin-top: 2px;
+        }
+        .hotel-autocomplete{
+  position: relative;
+  width: 100%;
+}
+
+.hotel-city-input{
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 30px;
+  font-weight: 700;
+  background: transparent;
+  color: #000;
+}
+
+.hotel-suggestion-box{
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 340px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+  z-index: 9999;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.suggestion-title{
+  padding: 12px 15px;
+  font-size: 13px;
+  color: #777;
+  border-bottom: 1px solid #eee;
+  font-weight: 600;
+}
+
+.hotel-suggestion-item{
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 15px;
+  border-bottom: 1px solid #f1f1f1;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.hotel-suggestion-item:hover{
+  background: #f5f7fb;
+}
+
+.suggestion-icon{
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.city-name{
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+}
+
+.country-name{
+  font-size: 13px;
+  color: #777;
+  margin-top: 2px;
+}
+ /* Aapka pura CSS yahan paste kar do (jo aapne diya hai) */
+
+.filter-sidebar {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.clear-all-btn {
+  background: #e2e8f0;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.filter-group {
+  margin-bottom: 24px;
+}
+
+.filter-group label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 10px;
+  color: #374151;
+}
+
+/* Result Card */
+.result_list {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.h_row {
+  display: flex;
+  gap: 20px;
+}
+
+.hotel_imgbox {
+  width: 380px;
+  height: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hotel_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.h_title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.star-rating {
+  color: #facc15;
+  font-size: 24px;
+}
+
+.h_location {
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.freebreakfast, .freecancellation {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.freebreakfast { background: #dbeafe; color: #1e40af; }
+.freecancellation { background: #d1fae5; color: #166534; }
+
+.price_details {
+  text-align: right;
+}
+
+.h_price {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.btn_book {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-top: 15px;
+  width: 100%;
+}
+.modify_top {
+    background: #003087;           /* Dark Blue */
+    padding: 18px 0;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.modify_top .container-xl {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.modify_top .title1 {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #60beff;
+    margin-bottom: 2px;
+}
+
+.modify_top .title2 {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.btn_modify {
+    background: #d7074e !important;
+    color: #ffffff !important;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn_modify:hover {
+    background: #b00640 !important;
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .modify_top .row {
+        text-align: center;
+    }
+    
+    .btn_modify {
+        margin-top: 10px;
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 576px) {
+    .modify_top .title1,
+    .modify_top .title2 {
+        font-size: 13px;
+    }
+}
+/*--HOTEL RESULT MODIFY end--*/
+.content-inner {
+    background: #e6f0ff;
+}
+
+.hotel-result {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+    .hotel-result .result_box {
+        margin: 10px 0;
+        display: block;
+        width: calc(100% - 250px);
+        flex: 0 0 auto;
+        padding-left: 20px;
+    }
+
+        .hotel-result .result_box .result_list {
+            background: #ffffff;
+            box-shadow: 0 0 3px 0 rgba(0, 0, 0, .1);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 0 0 15px;
+            transition: all .3s ease;
+            position: relative;
+        }
+
+            .hotel-result .result_box .result_list:hover {
+                box-shadow: 0 1px 5px 1px rgba(0, 0, 0, .3);
+            }
+
+            .hotel-result .result_box .result_list .h_row {
+                flex-direction: row;
+                box-sizing: border-box;
+                display: flex;
+                place-content: stretch flex-start;
+                align-items: stretch;
+                flex-flow: wrap;
+            }
+
+                .hotel-result .result_box .result_list .h_row .hotel_imgbox {
+                    flex-direction: column;
+                    box-sizing: border-box;
+                    display: flex;
+                    place-content: stretch space-between;
+                    align-items: stretch;
+                    position: relative;
+                    overflow: hidden;
+                    width: 170px;
+                    height: 160px;
+                    border-radius: 5px;
+                }
+
+                    .hotel-result .result_box .result_list .h_row .hotel_imgbox .hotel_img {
+                        background-size: cover;
+                        background-position: center;
+                        background-repeat: no-repeat;
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                    }
+
+                .hotel-result .result_box .result_list .h_row .hotel_content {
+                    width: calc(100% - 170px);
+                    padding-left: 20px;
+                }
+
+                .hotel-result .result_box .result_list .h_row .h_left {
+                    width: calc(100% - 200px);
+                    padding-right: 10px;
+                }
+
+                .hotel-result .result_box .result_list .h_row .h_right {
+                    width: 200px;
+                    flex-direction: column;
+                    box-sizing: border-box;
+                    display: flex;
+                    place-content: flex-end flex-start;
+                    align-items: flex-end;
+                }
+
+                .hotel-result .result_box .result_list .h_row .heading {
+                    flex-direction: row;
+                    box-sizing: border-box;
+                    display: flex;
+                    flex-flow: wrap;
+                    place-content: center flex-start;
+                    align-items: center;
+                }
+
+                .hotel-result .result_box .result_list .h_row .h_title {
+                    font-size: 20px;
+                    font-weight: 600;
+                    color: #111111;
+                    line-height: 25px;
+                    max-width: calc(100% - 100px);
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    white-space: nowrap;
+                    margin: 0;
+                    padding-right: 15px;
+                }
+
+.star-rating {
+    width: 84px;
+    position: relative;
+    font-size: 20px;
+    color: #d3d3d3;
+    display: inline-block;
+    unicode-bidi: bidi-override;
+    direction: ltr;
+    line-height: 20px;
+}
+
+.stars-outer::before {
+    content: "★★★★★";
+    color: transparent;
+}
+
+.stars-inner {
+    color: gold;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+    .stars-inner::before {
+        content: "★★★★★"; /* 5 Stars */
+    }
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background-color: #f2f6ff;
+    }
+    .fdLoaderBox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .fdLoader {
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 280px;
+    }
+
+    .fdLogo {
+        width: 180px;
+        margin-bottom: 15px;
+    }
+
+    .hd {
+        font-size: 18px;
+        font-weight: 600;
+        color: #000D6B;
+        margin-bottom: 20px;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 4px;
+        background: #ddd;
+        border-radius: 2px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: #000D6B;
+        animation: progressMove 1.8s ease-in-out infinite;
+    }
+
+    @keyframes progressMove {
+        0% {
+            width: 0%;
+        }
+
+        50% {
+            width: 70%;
+        }
+
+        100% {
+            width: 100%;
+        }
+    }
+    /* Top progress bar */
+    .progress-bar {
+        height: 5px;
+        width: 40%;
+        background-color: #e7006a;
+    }
+    .icon-lg {
+        width: 32px;
+        height: 32px;
+        color: #000D6B;
+    }
+
+    .svg-icon {
+        color: black;
+    }
+    /* Layout */
+    .dashboard-container {
+        display: flex;
+        height: 100vh;
+    }
+
+    .sidebar {
+        width: 250px;
+        background: #fff;
+        padding: 20px;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Skeleton styles */
+    .skeleton .sidebar-header,
+    .skeleton .menu-item,
+    .skeleton .header-title,
+    .skeleton .btn,
+    .skeleton .line,
+    .skeleton .card-img {
+        background: linear-gradient(100deg, #e0e0e0 30%, #f0f0f0 50%, #e0e0e0 70%);
+        background-size: 400% 100%;
+        animation: shimmer 1.4s ease infinite;
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: -400px 0;
+        }
+
+        100% {
+            background-position: 400px 0;
+        }
+    }
+
+    .sidebar-header {
+        height: 20px;
+        border-radius: 6px;
+        margin-bottom: 30px;
+    }
+
+    .menu-item {
+        height: 15px;
+        border-radius: 6px;
+        margin: 12px 0;
+    }
+
+    .header-title {
+        height: 18px;
+        width: 150px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+    }
+
+    .btn {
+        border-radius: 6px;
+        margin: 5px 0;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .line {
+        height: 12px;
+        border-radius: 6px;
+        margin: 8px 0;
+    }
+
+        .line.short {
+            width: 40%;
+        }
+
+        .line.medium {
+            width: 60%;
+        }
+
+        .line.long {
+            width: 80%;
+        }
+
+    .card-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        margin-left: 20px;
+    }
+
+    /* Real content styling */
+    .real-content .sidebar {
+        background: #fff;
+    }
+
+    .real-content ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .real-content li {
+        padding: 10px 0;
+        color: #333;
+    }
+
+    .real-header {
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .real-header button {
+            background: #e7006a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+    .real-cards .card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: white;
+        border-radius: 10px;
+        margin: 20px;
+        padding: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .progress-bar {
+        width: 200px;
+        height: 8px;
+        background-color: #444;
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-fill {
+        width: 50%;
+        height: 100%;
+        background-color: #00bcd4;
+        animation: loadAnim 1.2s infinite ease-in-out;
+        position: absolute;
+        border-radius: 4px;
+    }
+
+    @keyframes loadAnim {
+        0% {
+            left: -50%;
+        }
+
+        50% {
+            left: 25%;
+        }
+
+        100% {
+            left: 100%;
+        }
+    }
+    .fdLoaderBox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .fdLoader {
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 280px;
+    }
+
+    .fdLogo {
+        width: 180px;
+        margin-bottom: 15px;
+    }
+
+    .hd {
+        font-size: 18px;
+        font-weight: 600;
+        color: #000D6B;
+        margin-bottom: 20px;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 4px;
+        background: #ddd;
+        border-radius: 2px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: #000D6B;
+        animation: progressMove 1.8s ease-in-out infinite;
+    }
+
+    @keyframes progressMove {
+        0% {
+            width: 0%;
+        }
+
+        50% {
+            width: 70%;
+        }
+
+        100% {
+            width: 100%;
+        }
+    }
+
+
