@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const formatTime = (iso) => { if (!iso) return "N/A"; return iso.split("T")[1]?.substring(0, 5) || iso; };
@@ -82,7 +82,7 @@ const S = {
   resultsArea: { flex: 1, minWidth: 0 },
   sortTabs: { display: "flex", background: "#fff", border: "1px solid #E8EAF0", borderRadius: 10, overflow: "hidden", marginBottom: 10 },
   sortTab: { flex: 1, padding: "10px 8px", textAlign: "center", cursor: "pointer", fontSize: 12 },
-  navBtns: { display: "flex", gap: 8, marginBottom: 10 },
+  navBtns: { display: "flex", gap: 8, marginBottom: 10, justifyContent: "space-between", alignItems: "center" },
   navBtn: { padding: "6px 14px", border: "1px solid #E8EAF0", borderRadius: 8, fontSize: 12, cursor: "pointer", background: "#fff", color: "#6B6F80" },
   colHead: { display: "grid", gridTemplateColumns: "2fr 1.1fr 1.2fr 1.1fr 1.2fr", gap: 6, padding: "4px 14px", fontSize: 10, color: "#9295A4", fontWeight: 600, textTransform: "uppercase", letterSpacing: ".4px", marginBottom: 4 },
   flightCard: { background: "#fff", border: "1px solid #E8EAF0", borderRadius: 10, marginBottom: 8, overflow: "hidden" },
@@ -91,6 +91,8 @@ const S = {
   detailBar: { borderTop: "1px solid #F0F1F5", padding: "7px 14px", display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" },
   timeBig: { fontSize: 16, fontWeight: 700, color: "#1a1a2e" },
   timeSub: { fontSize: 10, color: "#9295A4" },
+  cityCode: { fontSize: 13, fontWeight: 700, color: "#1a1a2e", marginTop: 2 },
+  cityName: { fontSize: 13, color: "#000000" },
   priceAmt: { fontSize: 18, fontWeight: 700, color: "#1a1a2e" },
   priceSub: { fontSize: 10, color: "#9295A4", marginBottom: 2 },
   bookBtn: { background: "#1a73e8", color: "#fff", border: "none", borderRadius: 7, padding: "6px 14px", fontSize: 12, fontWeight: 600, cursor: "pointer", marginTop: 5 },
@@ -98,6 +100,7 @@ const S = {
   badgeGray: { background: "#F0F1F5", color: "#6B6F80", padding: "2px 8px", borderRadius: 20, fontSize: 11 },
   badgeAmber: { background: "#FFF3E0", color: "#854F0B", padding: "2px 8px", borderRadius: 20, fontSize: 11, fontWeight: 500 },
   tripLabel: { fontSize: 10, fontWeight: 600, padding: "1px 7px", borderRadius: 4, marginBottom: 2, display: "inline-block" },
+  loadingSpinner: { textAlign: "center", padding: "20px", color: "#9295A4" },
 };
 
 const LOGO_COLORS = ["#D0021B","#1a73e8","#FF6600","#6B21A8","#059669","#e91e63","#0097A7","#F57C00"];
@@ -212,26 +215,28 @@ function FlightCard({ flight, index, sessionData, isDomestic, searchData}) {
   const navigate = useNavigate();
   const d = getDisplayData(flight);
   const lc = LOGO_COLORS[index % LOGO_COLORS.length];
+  const logoUrl = `https://images.kiwi.com/airlines/64/${d.logo}.png`;
 
   return (
     <div style={S.flightCard}>
-
-      {/* ✅ ONWARD ROW */}
       <div style={S.flightRow}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 34, height: 34, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, background: lc + "22", color: lc, flexShrink: 0 }}>
-            {d.logo}
-          </div>
+          <img 
+            src={logoUrl} 
+            alt={d.airline}
+            style={{ width: 34, height: 34, borderRadius: 7, objectFit: 'contain', background: lc + '22' }}
+            onError={(e) => { e.target.style.display = 'none'; }}
+          />
           <div>
             <span style={{ ...S.tripLabel, background: "#e8f0fe", color: "#1a73e8" }}>✈ ONWARD</span>
             <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1a2e" }}>{d.airline}</div>
-            <div style={{ fontSize: 11, color: "#9295A4" }}>{d.code}</div>
+            <div style={{ fontSize: 11, color: "#000000" }}>{d.code}</div>
           </div>
         </div>
         <div style={{ textAlign: "center" }}>
           <div style={S.timeBig}>{d.dep}</div>
-          <div style={S.timeSub}>{d.origin}</div>
-          {d.originCity && <div style={{ fontSize: 10, color: "#9295A4" }}>{d.originCity}</div>}
+          <div style={S.cityCode}>{d.origin}</div>
+          {d.originCity && <div style={S.cityName}>{d.originCity}</div>}
         </div>
         <div style={{ textAlign: "center" }}>
           <div style={{ fontSize: 11, color: "#9295A4" }}>{formatDur(d.durMin)}</div>
@@ -247,43 +252,43 @@ function FlightCard({ flight, index, sessionData, isDomestic, searchData}) {
         </div>
         <div style={{ textAlign: "center" }}>
           <div style={S.timeBig}>{d.arr}</div>
-          <div style={S.timeSub}>{d.dest}</div>
-          {d.destCity && <div style={{ fontSize: 10, color: "#9295A4" }}>{d.destCity}</div>}
+          <div style={S.cityCode}>{d.dest}</div>
+          {d.destCity && <div style={S.cityName}>{d.destCity}</div>}
         </div>
         <div style={{ textAlign: "right" }}>
           <div style={S.priceSub}>per person</div>
           <div style={S.priceAmt}>₹{Number(d.price).toLocaleString("en-IN")}</div>
-          {/* ✅ IsDomestic bhi pass karo */}
-        <button
-  style={S.bookBtn}
-  onClick={() =>
-    navigate("/FareDetails", {
-      state: {
-        flight,
-        apiToken:   sessionData?.apiToken,
-        agencyKey:  sessionData?.agencyKey,
-        bookingKey: sessionData?.bookingKey,
-        IsDomestic: isDomestic,
-        // ✅ YE ADD KARO:
-        AdultCount:  searchData?.AdultCount  || 1,
-        ChildCount:  searchData?.ChildCount  || 0,
-        InfantCount: searchData?.InfantCount || 0,
-      }
-    })
-  }
->
-  Book now
-</button>
+          <button
+            style={S.bookBtn}
+            onClick={() =>
+              navigate("/FareDetails", {
+                state: {
+                  flight,
+                  apiToken:   sessionData?.apiToken,
+                  agencyKey:  sessionData?.agencyKey,
+                  bookingKey: sessionData?.bookingKey,
+                  IsDomestic: isDomestic,
+                  AdultCount:  searchData?.AdultCount  || 1,
+                  ChildCount:  searchData?.ChildCount  || 0,
+                  InfantCount: searchData?.InfantCount || 0,
+                }
+              })
+            }
+          >
+            Book now
+          </button>
         </div>
       </div>
 
-      {/* ✅ RETURN ROW — sirf round trip mein */}
       {d.isRoundTrip && (
         <div style={S.returnRow}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ width: 34, height: 34, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, background: lc + "22", color: lc, flexShrink: 0 }}>
-              {d.logo}
-            </div>
+            <img 
+              src={logoUrl} 
+              alt={d.airline}
+              style={{ width: 34, height: 34, borderRadius: 7, objectFit: 'contain', background: lc + '22' }}
+              onError={(e) => { e.target.style.display = 'none'; }}
+            />
             <div>
               <span style={{ ...S.tripLabel, background: "#fce4ec", color: "#c2185b" }}>↩ RETURN</span>
               <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1a2e" }}>{d.airline}</div>
@@ -292,8 +297,8 @@ function FlightCard({ flight, index, sessionData, isDomestic, searchData}) {
           </div>
           <div style={{ textAlign: "center" }}>
             <div style={S.timeBig}>{d.retDep}</div>
-            <div style={S.timeSub}>{d.retOrigin}</div>
-            {d.retOriginCity && <div style={{ fontSize: 10, color: "#9295A4" }}>{d.retOriginCity}</div>}
+            <div style={S.cityCode}>{d.retOrigin}</div>
+            {d.retOriginCity && <div style={S.cityName}>{d.retOriginCity}</div>}
           </div>
           <div style={{ textAlign: "center" }}>
             <div style={{ fontSize: 11, color: "#9295A4" }}>{formatDur(d.retDurMin)}</div>
@@ -309,8 +314,8 @@ function FlightCard({ flight, index, sessionData, isDomestic, searchData}) {
           </div>
           <div style={{ textAlign: "center" }}>
             <div style={S.timeBig}>{d.retArr}</div>
-            <div style={S.timeSub}>{d.retDest}</div>
-            {d.retDestCity && <div style={{ fontSize: 10, color: "#9295A4" }}>{d.retDestCity}</div>}
+            <div style={S.cityCode}>{d.retDest}</div>
+            {d.retDestCity && <div style={S.cityName}>{d.retDestCity}</div>}
           </div>
           <div style={{ textAlign: "right" }}>
             <div style={{ fontSize: 11, color: "#6B6F80", fontWeight: 500 }}>Round Trip</div>
@@ -319,7 +324,6 @@ function FlightCard({ flight, index, sessionData, isDomestic, searchData}) {
         </div>
       )}
 
-      {/* Detail Bar */}
       <div style={S.detailBar}>
         <span style={S.badgeGray}>🧳 {d.baggage}</span>
         <span style={S.badgeGray}>💼 {d.handBag}</span>
@@ -332,7 +336,6 @@ function FlightCard({ flight, index, sessionData, isDomestic, searchData}) {
         </span>
       </div>
 
-      {/* Expanded details */}
       {expanded && (
         <div style={{ padding: "10px 14px", background: "#F9FAFB", borderTop: "1px solid #F0F1F5", fontSize: 12, color: "#6B6F80" }}>
           <div style={{ fontWeight: 600, color: "#1a1a2e", marginBottom: 8 }}>✈ Onward</div>
@@ -365,6 +368,7 @@ function FlightCard({ flight, index, sessionData, isDomestic, searchData}) {
 export default function Index() {
   const location = useLocation();
   const navigate = useNavigate();
+  const observerTarget = useRef(null);
 
   const [flights, setFlights]         = useState([]);
   const [loading, setLoading]         = useState(true);
@@ -374,10 +378,10 @@ export default function Index() {
   const [sortTab, setSortTab]         = useState("Best");
   const [filters, setFilters]         = useState({ maxPrice: 300000, stops: [], depSlots: [], airlines: [] });
   const [currentPage, setCurrentPage] = useState(0);
+  const [displayCount, setDisplayCount] = useState(10); // ✅ Infinite scroll ke liye
   const [sessionData, setSessionData] = useState({ apiToken: "", agencyKey: "", bookingKey: "" });
   const ITEMS_PER_PAGE = 10;
 
-  // ✅ IsDomestic search payload se lo
   const isDomestic = location.state?.searchData?.IsDomestic ?? true;
   const isRoundTripSearch = (location.state?.searchData?.TripType === 1 || location.state?.searchData?.Routs?.length > 1);
 
@@ -444,12 +448,32 @@ export default function Index() {
     return list;
   }, [flights, filters, sortTab]);
 
-  useEffect(() => { setCurrentPage(0); }, [filters, sortTab]);
+  useEffect(() => { setCurrentPage(0); setDisplayCount(10); }, [filters, sortTab]);
+
+  // ✅ INFINITE SCROLL - Intersection Observer
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries[0].isIntersecting && displayCount < filteredFlights.length) {
+          setDisplayCount(prev => prev + 10); // 10 aur items load karo
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (observerTarget.current) observer.observe(observerTarget.current);
+    return () => observer.disconnect();
+  }, [displayCount, filteredFlights.length]);
 
   const paginatedFlights = useMemo(() => {
     const start = currentPage * ITEMS_PER_PAGE;
     return filteredFlights.slice(start, start + ITEMS_PER_PAGE);
   }, [filteredFlights, currentPage]);
+
+  // ✅ Display ke liye infinite scroll + pagination
+  const displayedFlights = useMemo(() => {
+    return filteredFlights.slice(0, displayCount);
+  }, [filteredFlights, displayCount]);
 
   const tabMeta = useMemo(() => {
     const byPrice = [...filteredFlights].sort((a, b) => getDisplayData(a).price - getDisplayData(b).price);
@@ -523,11 +547,23 @@ export default function Index() {
           </div>
 
           <div style={S.navBtns}>
-            <button style={{ ...S.navBtn, opacity: currentPage === 0 ? 0.5 : 1 }} disabled={currentPage === 0} onClick={() => setCurrentPage(p => p - 1)}>◀ Prev 10</button>
-            <span style={{ padding: "6px 14px", fontSize: 12 }}>
-              {filteredFlights.length} flights · Page {currentPage + 1} / {Math.ceil(filteredFlights.length / ITEMS_PER_PAGE) || 1}
+            <button 
+              style={{ ...S.navBtn, opacity: currentPage === 0 ? 0.5 : 1 }} 
+              disabled={currentPage === 0} 
+              onClick={() => { setCurrentPage(p => p - 1); setDisplayCount((currentPage - 1) * ITEMS_PER_PAGE + 10); }}
+            >
+              ◀ Prev 10
+            </button>
+            <span style={{ padding: "6px 14px", fontSize: 12, whiteSpace: "nowrap" }}>
+              {filteredFlights.length} flights · Showing {displayedFlights.length}
             </span>
-            <button style={{ ...S.navBtn, opacity: (currentPage + 1) * ITEMS_PER_PAGE >= filteredFlights.length ? 0.5 : 1 }} disabled={(currentPage + 1) * ITEMS_PER_PAGE >= filteredFlights.length} onClick={() => setCurrentPage(p => p + 1)}>Next 10 ▶</button>
+            <button 
+              style={{ ...S.navBtn, opacity: (currentPage + 1) * ITEMS_PER_PAGE >= filteredFlights.length ? 0.5 : 1 }} 
+              disabled={(currentPage + 1) * ITEMS_PER_PAGE >= filteredFlights.length} 
+              onClick={() => { setCurrentPage(p => p + 1); setDisplayCount((currentPage + 1) * ITEMS_PER_PAGE + 10); }}
+            >
+              Next 10 ▶
+            </button>
           </div>
 
           <div style={S.colHead}>
@@ -538,21 +574,36 @@ export default function Index() {
             <span style={{ textAlign: "right" }}>Fare</span>
           </div>
 
-          {paginatedFlights.length === 0 ? (
+          {displayedFlights.length === 0 ? (
             <div style={{ textAlign: "center", padding: "40px 0", color: "#9295A4", fontSize: 14 }}>
               No flights match your filters.
             </div>
           ) : (
-            paginatedFlights.map((f, i) => (
-              <FlightCard
-  key={i}
-  flight={f}
-  index={i} 
-  sessionData={sessionData}
-  isDomestic={isDomestic}
-  searchData={searchData}     
-/>
-            ))
+            <>
+              {displayedFlights.map((f, i) => (
+                <FlightCard
+                  key={i}
+                  flight={f}
+                  index={i} 
+                  sessionData={sessionData}
+                  isDomestic={isDomestic}
+                  searchData={searchData}     
+                />
+              ))}
+              
+              {/* ✅ INFINITE SCROLL OBSERVER */}
+              <div ref={observerTarget} style={S.loadingSpinner}>
+                {displayCount < filteredFlights.length && (
+                  <>
+                    <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 8 }}>⬇️ Scroll for more flights</div>
+                    <div style={{ fontSize: 12 }}>Loading...</div>
+                  </>
+                )}
+                {displayCount >= filteredFlights.length && displayedFlights.length > 0 && (
+                  <div style={{ fontSize: 12 }}>✅ All flights loaded</div>
+                )}
+              </div>
+            </>
           )}
         </div>
       </div>

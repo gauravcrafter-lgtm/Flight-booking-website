@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import HotelIndex from './Hotel/Index';
 import AuthPage from "./AirSearch/AuthPage";
 import Index from "./AirSearch/Index";
@@ -191,17 +192,16 @@ body{
   z-index:2000;
 }
 
-.tc-modal-content{
-  background:#fff;
-  border-radius:14px;
-  padding:28px 24px 24px;
-  position:relative;
-  
- ]
-  max-height:90vh;
-  overflow-y:auto;
-  box-shadow:0 20px 60px rgba(0,0,0,0.2);
-}
+// .tc-modal-content{
+//   // background:#fff;
+//   border-radius:14px;
+//   padding:28px 24px 24px;
+//   position:relative;
+//   max-width:1000px;
+//   max-height:80vh;
+//   overflow-y:auto;
+//   box-shadow:0 20px 60px rgba(0,0,0,0.2);
+// }
 
 .tc-modal-close{
   position:absolute;
@@ -331,11 +331,11 @@ body{
 }
 `;
 
-// Nav items — component property hata di (setActiveTab se handle hoga)
+// Nav items with routes
 const navItems = [
-  { label: "Flights", icon: "✈️",  tab: "flight" },
-  { label: "Hotels",  icon: "🏨",  tab: "hotel"  },
-  { label: "Buses",   icon: "🚌",  tab: "bus"    },
+  { label: "Flights", icon: "✈️", tab: "flight", route: "/" },
+  { label: "Hotels", icon: "🏨", tab: "hotel", route: "/Hotel/HotelResponse" },
+  { label: "Buses", icon: "🚌", tab: "bus", route: "/" },
 ];
 
 // ─────────────────────────────────────────────────────────────
@@ -349,8 +349,10 @@ function Header({
   activeTab,
   setActiveTab,
   setOpenLoginModal,
+  onLogout
 }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const navigate = useNavigate();
 
   // Dropdown bahar click karne par band ho
   useEffect(() => {
@@ -361,8 +363,18 @@ function Header({
   }, [dropdownOpen]);
 
   const handleLogout = () => {
-    const logoutUrl = isB2b ? "/Account/Agentlogout" : "/Account/logout";
-    window.location.href = logoutUrl;
+  if (typeof onLogout === "function") {
+    onLogout();
+  }
+
+  navigate("/");
+};
+
+  // Handle tab click with navigation
+  const handleTabClick = (item) => {
+    console.log(`🔄 Tab clicked: ${item.label} → ${item.route}`);
+    setActiveTab(item.tab);
+    navigate(item.route);
   };
 
   return (
@@ -374,7 +386,6 @@ function Header({
           <img
             src="https://www.tripcaliber.com/Content/Images/logo.webp"
             alt="TripCaliber"
-            
           />
         </a>
       </div>
@@ -388,7 +399,7 @@ function Header({
               className={activeTab === item.tab ? "active" : ""}
               onClick={(e) => {
                 e.preventDefault();
-                setActiveTab(item.tab);
+                handleTabClick(item);
               }}
             >
               <span>{item.icon}</span>
@@ -593,7 +604,7 @@ export default function Layout({
     localStorage.removeItem("activeUserSession");
     localStorage.removeItem("userKey");
 
-    const logoutUrl = isB2b ? "/Account/Agentlogout" : "/Account/logout";
+    const logoutUrl = isB2b ? "Index" : "Index";
     fetch(logoutUrl, { method: "GET", credentials: "include" }).catch(() => {});
   };
 
@@ -609,21 +620,12 @@ export default function Layout({
         crBalance={crBalance}
         crLimit={crLimit}
         setOpenLoginModal={setOpenLoginModal}
+         onLogout={handleLocalLogout}
       />
 
-      {/* 
-        ── Tab Content ──
-        Agar parent "children" pass karta hai toh woh render hoga.
-        Agar koi children nahi aur activeTab "hotel" hai toh HotelIndex show hoga.
-        Baaki tabs ke liye parent apna content children ke roop mein pass kare.
-      */}
+      {/* Main Content */}
       <main>
-        {children
-          ? children
-          : activeTab === "hotel"
-            ? <HotelIndex />
-            : null
-        }
+        {children ? children : null}
       </main>
 
       <Footer isB2b={isB2b} />

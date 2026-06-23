@@ -1,6 +1,5 @@
-
-
 import React, { useState } from "react";
+import Index from "../AirSearch/Index"
 
 const AuthPage = ({ onLoginSuccess }) => { 
   const [isActive, setIsActive] = useState(false);

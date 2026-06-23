@@ -802,8 +802,10 @@ const fmtPassportDate = (val) => val ? val.replace(/\//g, "-") : null;
   return "Mr";
 };
     const buildPax = (pax, paxType, fareInfo, isLead = false) => ({
+      
       PaxId:          null,
     Tital:   pax.title?.trim() || getDefaultTitle(paxType), 
+      Title: pax.title?.trim() || getDefaultTitle(paxType),
       FirstName:      pax.firstName?.trim() || "",
       LastName:       pax.lastName?.trim()  || "",
       PaxType:        paxType,
@@ -868,14 +870,14 @@ const fmtPassportDate = (val) => val ? val.replace(/\//g, "-") : null;
       IsTC:            true,
       NetPrice:        netPrice,
     };
-
+debugger;
     console.log("📤 BookFlight Payload:", JSON.stringify(payload, null, 2));
     console.log("👥 Total passengers:", passengers.length, 
       "| Adults:", formData.adults.length, 
       "| Children:", formData.children?.length, 
       "| Infants:", formData.infants?.length);
 
-    const response = await fetch("https://promo.namantechnolab.com/api/Trip/BookFlight", {
+    const response = await fetch("https://api.namantechnolab.com/api/Trip/BookFlight", {
       method:  "POST",
       headers: { "Content-Type": "application/json" },
       body:    JSON.stringify(payload),

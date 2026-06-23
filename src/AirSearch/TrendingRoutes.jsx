@@ -1,5 +1,5 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const routes = [
   {
@@ -60,14 +60,45 @@ const routes = [
   },
 ];
 
-const today = new Date().toLocaleDateString("en-GB").replace(/\//g, "-");
-
+const today = new Date().toISOString().split("T")[0];
 export default function TrendingRoutes() {
   const [hovered, setHovered] = useState(null);
+  const navigate = useNavigate(); // ✅ Yahan hona chahiye
 
-  const handleSearch = (route) => {
-    alert(`Searching: ${route.fromCode} → ${route.toCode} on ${today}`);
+ const handleSearch = (route) => {
+
+  const payload = {
+    APIToken: null,
+    AgencyKey: "02AD68F3-9AE6-4148-85B1-E61D1F03991F",
+    AdultCount: 1,
+    ChildCount: 0,
+    InfantCount: 0,
+    PreferredAirlines: null,
+    Routs: [
+      {
+        Source: route.fromCode,
+        Destination: route.toCode,
+        TravelDate: today
+      }
+    ],
+    TripType: 0,
+    TypeOfClass: 0,
+    IsDomestic: true,
+    IsB2B: false,
+    AccountNo: 11
   };
+
+  const queryParams = new URLSearchParams({
+    origin: route.fromCode,
+    destination: route.toCode,
+    date: today,
+    trip: "O"
+  }).toString();
+
+  navigate(`/AirResponse/Index?${queryParams}`, {
+    state: { searchData: payload }
+  });
+};
 
   return (
     <section style={{ padding: "2.5rem 1.5rem", background: "#f8f9fb" }}>
